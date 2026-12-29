@@ -41,6 +41,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
   const current = project ? state.projects.find((p) => p.id === project.id) : undefined;
 
   if (!project || !current) return null;
+  const currentProjectId = current.id;
 
   const tasks = getProjectTasks(current.id, state.tasks);
   const progress = getProjectProgress(current.id, state.tasks);
@@ -48,12 +49,12 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
 
   function handleAddMilestone() {
     if (!milestoneDraft.trim()) return;
-    addMilestone(current.id, milestoneDraft.trim());
+    addMilestone(currentProjectId, milestoneDraft.trim());
     setMilestoneDraft('');
   }
 
   function handleDelete() {
-    deleteProject(current.id);
+    deleteProject(currentProjectId);
     setConfirmDelete(false);
     onClose();
   }
