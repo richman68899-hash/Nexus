@@ -52,8 +52,8 @@ function Sidebar({ activeView, onNavigate }: { activeView: ViewName; onNavigate:
   return (
     <aside className="hidden w-60 shrink-0 flex-col border-r border-[var(--border)] bg-[var(--surface)] md:flex">
       <div className="flex items-center gap-2 px-5 py-5">
-        <span className="text-xl">🛰️</span>
-        <span className="font-display text-lg font-semibold tracking-tight text-[var(--text)]">Nexus</span>
+        <span className="text-xl">✦</span>
+        <span className="font-display text-base font-semibold tracking-tight text-[var(--text)]">Personal Project</span>
       </div>
       <nav className="flex-1 space-y-0.5 px-3">
         {NAV_ITEMS.map(({ view, icon: Icon }) => {
