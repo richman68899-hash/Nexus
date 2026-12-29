@@ -1,0 +1,20 @@
+{
+  "id": "/Nexus/",
+  "name": "Personal Project",
+  "short_name": "Personal",
+  "description": "A personal productivity, checklist, diary, tracking, and rewards app.",
+  "start_url": "/Nexus/",
+  "scope": "/Nexus/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0b10",
+  "theme_color": "#0a0b10",
+  "icons": [
+    {
+      "src": "/Nexus/icons/app.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
