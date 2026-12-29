@@ -36,7 +36,7 @@ interface TaskSeed {
 function buildTasks(
   projectId: string,
   seeds: TaskSeed[],
-  xpValues: { normal: number; important: number },
+  xpValues: AppState['settings']['xpValues'],
   today: string
 ): Task[] {
   const now = nowISO();
