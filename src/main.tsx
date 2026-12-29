@@ -17,3 +17,18 @@ createRoot(rootElement).render(
   </StrictMode>
 );
 
+// Register the lightweight offline app-shell cache only in production.
+// User records remain in this browser's local storage; the service worker
+// caches application files, not diary or productivity data.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker
+      .register(`${import.meta.env.BASE_URL}sw.js`, {
+        scope: import.meta.env.BASE_URL,
+        updateViaCache: 'none',
+      })
+      .catch((error: unknown) => {
+        console.error('Personal Project service worker registration failed:', error);
+      });
+  });
+}
